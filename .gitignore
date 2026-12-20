@@ -10,4 +10,7 @@ __pycache__/
 expenses.db
 *.db-journal
 
+*.db-wal
+*.db-shm
+
 .pytest_cache/
