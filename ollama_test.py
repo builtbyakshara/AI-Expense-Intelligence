@@ -9,18 +9,18 @@ url= "http://localhost:11434/api/generate"
 class ExtractedExpense(BaseModel):
     item:str = Field(min_length=1)
     amount:float = Field(gt=0)
-    category:Literal["food","shopping","transport","bills","health","others"]
+    category:Literal["food","shopping","transport","bills","health","other"]
 
 def extract_expense(user_input):
 
     matches= re.findall(r"-?\d+(?:\.\d+)?", user_input)
     if len(matches)>1:
         print("Multiple numbers found. manual confirmation required.")
-        exit()
+        return None
 
     if not matches:
         print("No amount found. Please enter your expense manually")
-        exit()
+        return None
 
     original_amount=float(matches[0])
     if original_amount <=0:
