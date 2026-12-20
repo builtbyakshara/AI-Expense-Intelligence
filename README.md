@@ -198,6 +198,7 @@ ollama serve
 In a separate terminal with the virtual environment activated:
 
 ```bash
+python database.py
 python -m uvicorn main:app --reload
 ```
 
